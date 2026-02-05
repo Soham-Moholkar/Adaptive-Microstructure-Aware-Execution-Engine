@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Execution Engine - Live Visualization</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🚀 Adaptive Microstructure-Aware Execution Engine</h1>
+            <p class="subtitle">Intelligent Trading System with Dynamic Policy Routing</p>
+            <div class="project-explanation">
+                <p class="explanation-text">
+                    <strong>🎯 Project Innovation:</strong> Unlike traditional trading bots that execute orders blindly, 
+                    our system analyzes real-time market microstructure (volatility, liquidity, slippage risk) and 
+                    <em>adaptively chooses</em> the optimal execution method: <strong>Aggressive</strong> (fast execution), 
+                    <strong>TWAP</strong> (Time-Weighted Average Price - split orders), or <strong>Abort</strong> (protect capital). 
+                    This intelligent execution routing minimizes trading costs and maximizes strategy performance.
+                </p>
+            </div>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="control-group">
+                <button id="startBtn" class="btn btn-start">▶ Start Trading</button>
+                <button id="pauseBtn" class="btn btn-pause" disabled>⏸ Pause</button>
+                <button id="autoTradeBtn" class="btn btn-auto">🤖 Auto Trade: ON</button>
+                <button id="resetBtn" class="btn btn-reset">🔄 Reset</button>
+                <button id="speedBtn" class="btn btn-speed">⚡ Speed: 1x</button>
+            </div>
+            
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-label">Current Price</div>
+                    <div class="stat-value" id="currentPrice">$100.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Position</div>
+                    <div class="stat-value" id="position">0.0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Cash</div>
+                    <div class="stat-value" id="cash">$100,000</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Realized PnL <span class="label-help" title="Profit and Loss">ⓘ</span></div>
+                    <div class="stat-value" id="realizedPnl" title="Profit/Loss from closed trades">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Unrealized PnL <span class="label-help" title="Profit and Loss">ⓘ</span></div>
+                    <div class="stat-value" id="unrealizedPnl" title="Profit/Loss on current open position">$0.00</div>
+                </div>
+                <div class="stat-card profit">
+                    <div class="stat-label">Total PnL <span class="label-help" title="Profit and Loss = Realized + Unrealized">ⓘ</span></div>
+                    <div class="stat-value" id="pnl" title="Realized + Unrealized PnL">$0.00</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Total Equity</div>
+                    <div class="stat-value" id="equity">$100,000</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Grid -->
+        <div class="main-grid">
+            <!-- Left Column: Price Chart & Strategy -->
+            <div class="chart-section">
+                <div class="chart-container">
+                    <h3>📊 Price Chart & Moving Average (MA) 
+                        <span class="section-help" title="MA = 20-period Moving Average. Strategy buys when price < MA, sells when price > MA">ⓘ</span>
+                    </h3>
+                    <canvas id="priceChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <h3>🎯 Strategy Signals 
+                        <span class="section-help" title="Mean Reversion Strategy: Expects price to return to average">ⓘ</span>
+                    </h3>
+                    <div class="signal-display" id="signalDisplay">
+                        <div class="signal-item">
+                            <span class="signal-label">Current Signal:</span>
+                            <span class="signal-value hold" id="currentSignal">HOLD</span>
+                        </div>
+                        <div class="signal-item">
+                            <span class="signal-label">Moving Average (MA) 
+                                <span class="inline-help" title="Average price over last 20 periods">ⓘ</span>:
+                            </span>
+                            <span class="signal-value" id="movingAverage">$100.00</span>
+                        </div>
+                        <div class="signal-item">
+                            <span class="signal-label">Deviation from MA 
+                                <span class="inline-help" title="How far price is from average">ⓘ</span>:
+                            </span>
+                            <span class="signal-value" id="deviation">0.00%</span>
+                        </div>
+                        <div class="signal-item">
+                            <span class="signal-label">Strategy State:</span>
+                            <span class="signal-value" id="strategyState">Not in Position</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container glossary-container">
+                    <h3>📖 Glossary & Full Forms</h3>
+                    <div class="glossary-content">
+                        <div class="glossary-section">
+                            <h4>📊 Trading Terms</h4>
+                            <div class="glossary-item">
+                                <span class="term">MA</span>
+                                <span class="definition">Moving Average - Average price over a specific period</span>
+                            </div>
+                            <div class="glossary-item">
+                                <span class="term">PnL</span>
+                                <span class="definition">Profit and Loss - Total gains or losses from trading</span>
+                            </div>
+                            <div class="glossary-item">
+                                <span class="term">TWAP</span>
+                                <span class="definition">Time-Weighted Average Price - Execution algorithm that splits orders over time</span>
+                            </div>
+                            <div class="glossary-item">
+                                <span class="term">DD</span>
+                                <span class="definition">Drawdown - Decline from peak equity to trough</span>
+                            </div>
+                            <div class="glossary-item">
+                                <span class="term">SR</span>
+                                <span class="definition">Sharpe Ratio - Risk-adjusted return metric (higher = better)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="glossary-section">
+                            <h4>⚡ Execution Policies</h4>
+                            <div class="glossary-item">
+                                <span class="term">Aggressive Market</span>
+                                <span class="definition">Immediate execution at current price (fast, used in good conditions)</span>
+                            </div>
+                            <div class="glossary-item">
+                                <span class="term">TWAP Slice</span>
+                                <span class="definition">Split order into 4 parts to reduce market impact</span>
+                            </div>
+                            <div class="glossary-item">
+                                <span class="term">Abort</span>
+                                <span class="definition">Cancel trade when conditions are too hostile (capital protection)</span>
+                            </div>
+                        </div>
+                        
+                        <div class="glossary-section">
+                            <h4>🔬 Microstructure Metrics</h4>
+                            <div class="glossary-item">
+                                <span class="term">Volatility Burst</span>
+                                <span class="definition">Current volatility vs historical average (0=calm, 1=extreme)</span>
+                            </div>
+                            <div class="glossary-item">
+                                <span class="term">Liquidity</span>
+                                <span class="definition">Volume availability vs average (0=illiquid, 1=very liquid)</span>
+                            </div>
+                            <div class="glossary-item">
+                                <span class="term">Slippage Risk</span>
+                                <span class="definition">Risk that order will move market price (0=safe, 1=dangerous)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Column: Microstructure & Policy -->
+            <div class="analysis-section">
+                <div class="chart-container">
+                    <h3>🔬 Microstructure Stress Metrics 
+                        <span class="section-help" title="Market condition indicators that determine execution quality">ⓘ</span>
+                    </h3>
+                    <canvas id="microChart"></canvas>
+                    
+                    <div class="stress-bars">
+                        <div class="stress-item">
+                            <label>Volatility Burst Score 
+                                <span class="inline-help" title="How volatile is market RIGHT NOW vs historical average (0=calm, 1=extreme)">ⓘ</span>
+                            </label>
+                            <div class="progress-bar">
+                                <div class="progress-fill volatility" id="volBar" style="width: 50%"></div>
+                                <span class="progress-text" id="volText">0.50</span>
+                            </div>
+                        </div>
+                        <div class="stress-item">
+                            <label>Liquidity Score 
+                                <span class="inline-help" title="Volume available RIGHT NOW vs average (0=illiquid, 1=very liquid)">ⓘ</span>
+                            </label>
+                            <div class="progress-bar">
+                                <div class="progress-fill liquidity" id="liqBar" style="width: 50%"></div>
+                                <span class="progress-text" id="liqText">0.50</span>
+                            </div>
+                        </div>
+                        <div class="stress-item">
+                            <label>Slippage Risk Score 
+                                <span class="inline-help" title="Risk that our order will move market price (0=safe, 1=dangerous)">ⓘ</span>
+                            </label>
+                            <div class="progress-bar">
+                                <div class="progress-fill slippage" id="slipBar" style="width: 50%"></div>
+                                <span class="progress-text" id="slipText">0.50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h3>⚡ Execution Policy Router 
+                        <span class="section-help" title="THE INNOVATION: Intelligently selects HOW to execute based on market stress">ⓘ</span>
+                    </h3>
+                    <div class="policy-explanation">
+                        <strong>🧠 Adaptive Routing Logic:</strong> Analyzes microstructure → Chooses optimal execution method
+                    </div>
+                    <div class="policy-display" id="policyDisplay">
+                        <div class="policy-card active" id="policyCard">
+                            <div class="policy-icon">🎯</div>
+                            <div class="policy-name" id="policyName">Aggressive Market</div>
+                            <div class="policy-description" id="policyDesc">
+                                Conditions are favorable for immediate execution
+                            </div>
+                        </div>
+                        
+                        <div class="policy-stats">
+                            <div class="policy-stat-item">
+                                <span class="label">🎯 Aggressive 
+                                    <span class="stat-help" title="Fast execution in favorable conditions">ⓘ</span>:
+                                </span>
+                                <span class="value" id="aggressiveCount">0</span>
+                            </div>
+                            <div class="policy-stat-item">
+                                <span class="label">⚡ TWAP Slice 
+                                    <span class="stat-help" title="Time-Weighted Average Price: Split order into parts">ⓘ</span>:
+                                </span>
+                                <span class="value" id="twapCount">0</span>
+                            </div>
+                            <div class="policy-stat-item">
+                                <span class="label">🛑 Aborted 
+                                    <span class="stat-help" title="Trades cancelled to protect capital">ⓘ</span>:
+                                </span>
+                                <span class="value" id="abortCount">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Equity & Activity -->
+            <div class="equity-section">
+                <div class="chart-container">
+                    <h3>💰 Equity Curve</h3>
+                    <canvas id="equityChart"></canvas>
+                </div>
+
+                <div class="chart-container activity-log-container">
+                    <h3>📋 Trading Activity Log</h3>
+                    <div class="activity-log" id="activityLog">
+                        <div class="log-item info">
+                            <span class="log-time">00:00:00</span>
+                            <span class="log-message">System initialized with $100,000 capital</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer Stats -->
+        <div class="footer-stats">
+            <div class="footer-stat">
+                <label>Total Trades 
+                    <span class="footer-help" title="Number of completed buy/sell transactions">ⓘ</span>:
+                </label>
+                <span id="totalTrades">0</span>
+            </div>
+            <div class="footer-stat">
+                <label>Winning Trades 
+                    <span class="footer-help" title="Trades that made profit">ⓘ</span>:
+                </label>
+                <span id="winTrades">0</span>
+            </div>
+            <div class="footer-stat">
+                <label>Win Rate 
+                    <span class="footer-help" title="Percentage of profitable trades (>50% is good)">ⓘ</span>:
+                </label>
+                <span id="winRate">0%</span>
+            </div>
+            <div class="footer-stat">
+                <label>Max Drawdown (DD) 
+                    <span class="footer-help" title="DrawDown = Largest equity decline from peak (<5% is excellent)">ⓘ</span>:
+                </label>
+                <span id="maxDrawdown">0.00%</span>
+            </div>
+            <div class="footer-stat">
+                <label>Sharpe Ratio (SR) 
+                    <span class="footer-help" title="Risk-adjusted return (>1.0=good, >2.0=excellent)">ⓘ</span>:
+                </label>
+                <span id="sharpeRatio">0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="marketData.js"></script>
+    <script src="tradingEngine.js"></script>
+    <script src="visualization.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
