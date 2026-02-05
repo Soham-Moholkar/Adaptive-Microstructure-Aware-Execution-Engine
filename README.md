@@ -484,45 +484,5 @@ Compiles with **zero warnings** on:
 
 ---
 
-## 💪 Next Steps
 
-1. **Run the simulation** and examine the output
-2. **Explore `run_report.csv`** to understand decision patterns
-3. **Try the web visualization** for real-time insights
-4. **Modify parameters** in `src/main.cpp`:
-   - Starting cash amount
-   - Strategy thresholds
-   - Risk limits
-   - Routing thresholds
-5. **Extend the system**:
-   - Add new execution policies
-   - Implement different trading strategies
-   - Enhance microstructure analysis
-   - Add unit tests
-
----
-
-## ⚖️ License
-
-This is an academic/research project. For production use or commercialization, consult with appropriate legal counsel regarding intellectual property rights.
-
----
-
-## 🙏 Acknowledgments
-
-**Design Inspiration**:
-- Institutional execution algorithms (TWAP, VWAP, Implementation Shortfall)
-- Market microstructure research (Kyle's model, Glosten-Milgrom)
-- Quantitative finance literature (Almgren-Chriss optimal execution)
-
-**Technical Foundations**:
-- Modern C++ best practices
-- Software design patterns (Gang of Four)
-- Financial systems architecture
-
----
-
-**Built with care for research, education, and potential commercialization.**
-
-**Version 1.0 | C++17 | Production-Grade Architecture**
 
