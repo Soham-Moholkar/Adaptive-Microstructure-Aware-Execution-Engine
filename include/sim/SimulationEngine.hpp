@@ -10,7 +10,7 @@
 #include "../core/RiskEngine.hpp"
 #include "../report/ReportGenerator.hpp"
 #include <memory>
-#include <vector>
+#include <deque>
 
 namespace sim {
 
@@ -95,7 +95,7 @@ private:
     report::ReportGenerator _report;
 
     // State
-    std::vector<core::Candle> _recentCandles;
+    std::deque<core::Candle> _recentCandles;
     std::size_t _maxRecentCandles;
 
     // Helper methods

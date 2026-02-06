@@ -8,7 +8,7 @@ BasicMicrostructureAnalyzer::BasicMicrostructureAnalyzer(std::size_t minHistory)
     : _minHistory(minHistory) {}
 
 MicrostructureSnapshot BasicMicrostructureAnalyzer::analyze(
-    const std::vector<core::Candle>& recentCandles, 
+    const std::deque<core::Candle>& recentCandles, 
     double intendedQty) const {
     
     // If insufficient history, return conservative default scores

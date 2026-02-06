@@ -37,7 +37,7 @@ public:
     explicit BasicMicrostructureAnalyzer(std::size_t minHistory = 5) noexcept;
 
     [[nodiscard]] MicrostructureSnapshot 
-    analyze(const std::vector<core::Candle>& recentCandles, 
+    analyze(const std::deque<core::Candle>& recentCandles, 
             double intendedQty) const override;
 
 private:
