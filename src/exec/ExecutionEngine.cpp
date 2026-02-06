@@ -23,6 +23,8 @@ std::vector<core::Trade> ExecutionEngine::fillSlices(
     if (numSlices == 0) {
         return trades; // Empty result
     }
+
+    trades.reserve(numSlices);
     
     // Split order into equal slices
     double qtyPerSlice = order.qty / static_cast<double>(numSlices);

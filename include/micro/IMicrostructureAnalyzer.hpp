@@ -2,7 +2,7 @@
 #define MICRO_IMICROSTRUCTURE_ANALYZER_HPP
 
 #include "../core/Candle.hpp"
-#include <vector>
+#include <deque>
 
 namespace micro {
 
@@ -51,7 +51,7 @@ public:
      * @return MicrostructureSnapshot Current stress metrics
      */
     [[nodiscard]] virtual MicrostructureSnapshot 
-    analyze(const std::vector<core::Candle>& recentCandles, 
+    analyze(const std::deque<core::Candle>& recentCandles, 
             double intendedQty) const = 0;
 };
 

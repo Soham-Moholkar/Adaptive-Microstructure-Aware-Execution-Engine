@@ -102,7 +102,7 @@ void SimulationEngine::updateRecentCandles(const core::Candle& candle) {
     
     // Maintain max window size
     if (_recentCandles.size() > _maxRecentCandles) {
-        _recentCandles.erase(_recentCandles.begin());
+        _recentCandles.pop_front();
     }
 }
 
